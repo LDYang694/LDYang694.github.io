@@ -22,6 +22,15 @@ html {
     scroll-behavior: smooth;
 }
 
+/* ===== Language Switching ===== */
+html[data-lang="en"] .lang-zh {
+    display: none !important;
+}
+
+html[data-lang="zh"] .lang-en {
+    display: none !important;
+}
+
 body {
     font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--text);
@@ -79,6 +88,12 @@ img {
     color: var(--accent);
 }
 
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
 .nav-links {
     list-style: none;
     display: flex;
@@ -94,6 +109,47 @@ img {
 
 .nav-links a:hover {
     color: var(--accent);
+}
+
+/* ===== Language Toggle Button ===== */
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-alt);
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.lang-toggle:hover {
+    border-color: var(--accent);
+    background: #eff6ff;
+}
+
+.lang-toggle .lang-opt {
+    padding: 1px 4px;
+    border-radius: 4px;
+    transition: color 0.2s, font-weight 0.2s;
+}
+
+.lang-toggle .lang-divider {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+html[data-lang="en"] .lang-toggle .lang-opt[data-opt="en"],
+html[data-lang="zh"] .lang-toggle .lang-opt[data-opt="zh"] {
+    color: var(--accent);
+    font-weight: 700;
 }
 
 /* ===== Hero Section ===== */
@@ -559,6 +615,10 @@ img {
         justify-content: center;
     }
 
+    .nav-right {
+        gap: 14px;
+    }
+
     .nav-links {
         gap: 16px;
     }
@@ -576,7 +636,13 @@ img {
 @media (max-width: 520px) {
     .navbar .container {
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
+    }
+
+    .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
     }
 
     .nav-links {

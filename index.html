@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dong-Yang Li — Tsinghua University</title>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var q = params.get('lang');
+            var saved = null;
+            try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+            var lang = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : 'en');
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+            document.title = lang === 'zh' ? '李东阳 — 清华大学' : 'Dong-Yang Li — Tsinghua University';
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -14,14 +26,24 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="#" class="nav-brand">Dong-Yang Li</a>
-            <ul class="nav-links">
-                <li><a href="#about">Home</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#awards">Awards</a></li>
-            </ul>
+            <a href="#" class="nav-brand">
+                <span class="lang-en">Dong-Yang Li</span>
+                <span class="lang-zh">李东阳</span>
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#about"><span class="lang-en">Home</span><span class="lang-zh">首页</span></a></li>
+                    <li><a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a></li>
+                    <li><a href="#projects"><span class="lang-en">Projects</span><span class="lang-zh">开源项目</span></a></li>
+                    <li><a href="#experience"><span class="lang-en">Experience</span><span class="lang-zh">实习经历</span></a></li>
+                    <li><a href="#awards"><span class="lang-en">Awards</span><span class="lang-zh">荣誉奖项</span></a></li>
+                </ul>
+                <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language between English and Chinese" title="Switch Language / 切换语言">
+                    <span class="lang-opt" data-opt="en">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-opt" data-opt="zh">中</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -32,20 +54,41 @@
                 <img src="assets/avatar.jpg" alt="Dong-Yang Li (李东阳)">
             </div>
             <div class="profile-info">
-                <h1>Dong-Yang Li <span class="en-name">(李东阳)</span></h1>
-                <p class="title">Ph.D. Student</p>
-                <p class="affiliation">
-                    <a href="https://cg.cs.tsinghua.edu.cn/" target="_blank">Graphics and Geometric Computing Group</a><br>
-                    <a href="https://www.cs.tsinghua.edu.cn/" target="_blank">Department of Computer Science and Technology</a>, <a href="https://www.tsinghua.edu.cn/" target="_blank">Tsinghua University</a>
+                <h1>
+                    <span class="lang-en">Dong-Yang Li <span class="en-name">(李东阳)</span></span>
+                    <span class="lang-zh">李东阳 <span class="en-name">(Dong-Yang Li)</span></span>
+                </h1>
+                <p class="title">
+                    <span class="lang-en">Ph.D. Student</span>
+                    <span class="lang-zh">博士研究生</span>
                 </p>
-                <p class="advisor">Advisor: Prof. <a href="https://cg.cs.tsinghua.edu.cn/shimin.htm" target="_blank">Shi-Min Hu (胡事民)</a></p>
+                <p class="affiliation">
+                    <span class="lang-en">
+                        <a href="https://cg.cs.tsinghua.edu.cn/" target="_blank">Graphics and Geometric Computing Group</a><br>
+                        <a href="https://www.cs.tsinghua.edu.cn/" target="_blank">Department of Computer Science and Technology</a>, <a href="https://www.tsinghua.edu.cn/" target="_blank">Tsinghua University</a>
+                    </span>
+                    <span class="lang-zh">
+                        <a href="https://cg.cs.tsinghua.edu.cn/" target="_blank">人机交互与媒体集成研究所 / 图形学与几何计算实验室</a><br>
+                        <a href="https://www.tsinghua.edu.cn/" target="_blank">清华大学</a> · <a href="https://www.cs.tsinghua.edu.cn/" target="_blank">计算机科学与技术系</a>
+                    </span>
+                </p>
+                <p class="advisor">
+                    <span class="lang-en">Advisor: Prof. <a href="https://cg.cs.tsinghua.edu.cn/shimin.htm" target="_blank">Shi-Min Hu (胡事民)</a></span>
+                    <span class="lang-zh">导师：<a href="https://cg.cs.tsinghua.edu.cn/shimin.htm" target="_blank">胡事民 教授</a></span>
+                </p>
 
-                <p class="contact-address">Address: Room 3-523, Information Technology Building (FIT), Tsinghua University.</p>
-                <p class="contact-email">E-mail: lidongyang2001 [at] gmail.com</p>
+                <p class="contact-address">
+                    <span class="lang-en">Address: Room 3-523, Information Technology Building (FIT), Tsinghua University.</span>
+                    <span class="lang-zh">地址：北京市海淀区清华大学 FIT 楼 3-523 室</span>
+                </p>
+                <p class="contact-email">
+                    <span class="lang-en">E-mail: lidongyang2001 [at] gmail.com</span>
+                    <span class="lang-zh">邮箱：lidongyang2001 [at] gmail.com</span>
+                </p>
 
                 <div class="contact-links">
                     <a href="https://github.com/LDYang694" target="_blank" title="GitHub"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="mailto:lidongyang2001@gmail.com" title="Email"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="mailto:lidongyang2001@gmail.com" title="Email"><i class="fas fa-envelope"></i> <span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
                 </div>
             </div>
         </div>
@@ -54,11 +97,19 @@
     <!-- Bio Section -->
     <section class="section" id="bio">
         <div class="container">
-            <h2 class="section-title">Biography</h2>
-            <p class="bio-text">
+            <h2 class="section-title">
+                <span class="lang-en">Biography</span>
+                <span class="lang-zh">个人简介</span>
+            </h2>
+            <p class="bio-text lang-en">
                 I am a Ph.D. student in the <a href="https://cg.cs.tsinghua.edu.cn/" target="_blank">Graphics and Geometric Computing Group</a>, Department of Computer Science and Technology, Tsinghua University, advised by Prof. <a href="https://cg.cs.tsinghua.edu.cn/shimin.htm" target="_blank">Shi-Min Hu</a>.
                 I received my B.E. degree in Computer Science and Technology from Tsinghua University in 2023, and previously interned at <strong>Tencent ARC Lab</strong> (Jun. 2025 – Nov. 2026).
                 My research interests include <strong>3D Generation</strong>, <strong>3D Reconstruction</strong>, and <strong>Embodied AI</strong>.
+            </p>
+            <p class="bio-text lang-zh">
+                我是清华大学计算机科学与技术系<a href="https://cg.cs.tsinghua.edu.cn/" target="_blank">图形学与几何计算实验室</a>（人机交互与媒体集成研究所）博士研究生，师从<a href="https://cg.cs.tsinghua.edu.cn/shimin.htm" target="_blank">胡事民教授</a>。
+                我于 2023 年在清华大学计算机科学与技术系获得工学学士学位，曾于 <strong>腾讯 ARC Lab</strong> 担任研究实习生（2025.06 – 2026.11）。
+                我的研究方向主要包括<strong>三维生成</strong>、<strong>三维重建</strong>与<strong>具身智能</strong>。
             </p>
         </div>
     </section>
@@ -66,27 +117,48 @@
     <!-- Education Section -->
     <section class="section section-alt" id="education">
         <div class="container">
-            <h2 class="section-title">Education</h2>
+            <h2 class="section-title">
+                <span class="lang-en">Education</span>
+                <span class="lang-zh">教育经历</span>
+            </h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <h3>Tsinghua University</h3>
-                            <span class="timeline-date">2023.09 – Present</span>
+                            <h3>
+                                <span class="lang-en">Tsinghua University</span>
+                                <span class="lang-zh">清华大学，北京</span>
+                            </h3>
+                            <span class="timeline-date">
+                                <span class="lang-en">2023.09 – Present</span>
+                                <span class="lang-zh">2023.09 – 至今</span>
+                            </span>
                         </div>
-                        <p class="timeline-meta">Ph.D. in Computer Science and Technology · Department of Computer Science and Technology</p>
-                        <p class="timeline-meta">Advisor: Prof. Shi-Min Hu · Graphics and Geometric Computing Group</p>
+                        <p class="timeline-meta">
+                            <span class="lang-en">Ph.D. in Computer Science and Technology · Department of Computer Science and Technology</span>
+                            <span class="lang-zh">计算机科学与技术系 · 博士研究生</span>
+                        </p>
+                        <p class="timeline-meta">
+                            <span class="lang-en">Advisor: Prof. Shi-Min Hu · Graphics and Geometric Computing Group</span>
+                            <span class="lang-zh">导师：胡事民 教授 · 人机交互与媒体集成研究所 / 图形学与几何计算实验室</span>
+                        </p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <h3>Tsinghua University</h3>
+                            <h3>
+                                <span class="lang-en">Tsinghua University</span>
+                                <span class="lang-zh">清华大学，北京</span>
+                            </h3>
                             <span class="timeline-date">2019.09 – 2023.07</span>
                         </div>
-                        <p class="timeline-meta">B.E. in Computer Science and Technology · Department of Computer Science and Technology</p>
+                        <p class="timeline-meta">
+                            <span class="lang-en">B.E. in Computer Science and Technology · Department of Computer Science and Technology</span>
+                            <span class="lang-zh">计算机科学与技术系 · 计算机科学与技术 · 工学学士</span>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -96,7 +168,10 @@
     <!-- Publications Section -->
     <section class="section" id="publications">
         <div class="container">
-            <h2 class="section-title">Publications</h2>
+            <h2 class="section-title">
+                <span class="lang-en">Publications</span>
+                <span class="lang-zh">代表性论文</span>
+            </h2>
 
             <div class="pub-item">
                 <div class="pub-thumb">
@@ -106,19 +181,20 @@
                     <h3 class="pub-title">Pixal3D: Pixel-Aligned 3D Generation from Images</h3>
                     <p class="pub-authors"><strong>Dong-Yang Li</strong>, Wang Zhao, Yuxin Chen, Wenbo Hu, Meng-Hao Guo, Fang-Lue Zhang, Ying Shan, Shi-Min Hu</p>
                     <p class="pub-venue">ACM SIGGRAPH 2026 Conference Papers, 2026</p>
-                    <p class="pub-desc">Introduces a pixel-aligned 3D generation paradigm with pixel back-projection conditioning, explicitly lifting multi-scale 2D image features into 3D volumes to achieve near-reconstruction-level fidelity in single-view, multi-view, and scene 3D generation.</p>
+                    <p class="pub-desc lang-en">Introduces a pixel-aligned 3D generation paradigm with pixel back-projection conditioning, explicitly lifting multi-scale 2D image features into 3D volumes to achieve near-reconstruction-level fidelity in single-view, multi-view, and scene 3D generation.</p>
+                    <p class="pub-desc lang-zh">提出 <em>Pixal3D</em>，基于像素反投影条件机制的像素对齐三维生成范式：显式将多尺度二维图像特征反投影至三维特征体，消除规范空间生成中的像素—三维对应歧义，在单图与多视图三维生成及场景合成中实现接近重建级的几何与 PBR 纹理保真度。</p>
                     <div class="pub-badges">
                         <span class="badge"><i class="fab fa-github"></i> 2.8k+ Stars</span>
-                        <span class="badge">HF Spaces #1 Weekly</span>
-                        <span class="badge">Top3D #1 Open-Source</span>
-                        <span class="badge">ComfyUI Official</span>
+                        <span class="badge"><span class="lang-en">HF Spaces #1 Weekly</span><span class="lang-zh">HF Spaces 周榜第 1</span></span>
+                        <span class="badge"><span class="lang-en">Top3D #1 Open-Source</span><span class="lang-zh">Top3D 开源第 1</span></span>
+                        <span class="badge"><span class="lang-en">ComfyUI Official</span><span class="lang-zh">ComfyUI 官方集成</span></span>
                     </div>
                     <div class="pub-links">
                         <a href="https://arxiv.org/abs/2605.10922" target="_blank">[arXiv]</a>
                         <a href="https://github.com/LDYang694/LDYang694.github.io/releases/download/Pixal3D_Assets/main.pdf" target="_blank">[PDF]</a>
-                        <a href="projects/pixal3d/index.html">[Project]</a>
-                        <a href="https://github.com/TencentARC/Pixal3D" target="_blank">[Code]</a>
-                        <a href="https://huggingface.co/spaces/TencentARC/Pixal3D" target="_blank">[Demo]</a>
+                        <a href="projects/pixal3d/index.html"><span class="lang-en">[Project]</span><span class="lang-zh">[项目主页]</span></a>
+                        <a href="https://github.com/TencentARC/Pixal3D" target="_blank"><span class="lang-en">[Code]</span><span class="lang-zh">[代码]</span></a>
+                        <a href="https://huggingface.co/spaces/TencentARC/Pixal3D" target="_blank"><span class="lang-en">[Demo]</span><span class="lang-zh">[在线演示]</span></a>
                     </div>
                 </div>
             </div>
@@ -131,9 +207,10 @@
                     <h3 class="pub-title">SeparateGen: Semantic Component-Based 3D Character Generation From Single Images</h3>
                     <p class="pub-authors"><strong>Dong-Yang Li</strong>, Yi-Long Liu, Zi-Xian Liu, Yan-Pei Cao, Meng-Hao Guo, Shi-Min Hu</p>
                     <p class="pub-venue">IEEE Transactions on Visualization and Computer Graphics (TVCG), 32(7): 4973–4986, 2026</p>
-                    <p class="pub-desc">Generates application-ready 3D characters as explicit, semantically separated components (body, garments, hair, shoes) from a single image via canonical A-pose multi-view diffusion and SC-LRM, along with the 7,580-character SC-Anime dataset.</p>
+                    <p class="pub-desc lang-en">Generates application-ready 3D characters as explicit, semantically separated components (body, garments, hair, shoes) from a single image via canonical A-pose multi-view diffusion and SC-LRM, along with the 7,580-character SC-Anime dataset.</p>
+                    <p class="pub-desc lang-zh">提出 <em>SeparateGen</em>，针对单图三维角色生成中身体、服饰与头发等部件纠缠的问题，结合规范化 A-pose 多视图扩散与组件感知重建模型 <em>SC-LRM</em> 显式生成语义可分离的三维角色，支持下游绑定、编辑与资产复用；并构建含 7,580 个组件级标注角色的 <em>SC-Anime</em> 数据集。</p>
                     <div class="pub-links">
-                        <a href="https://ieeexplore.ieee.org/document/11342401" target="_blank">[Paper]</a>
+                        <a href="https://ieeexplore.ieee.org/document/11342401" target="_blank"><span class="lang-en">[Paper]</span><span class="lang-zh">[论文]</span></a>
                         <a href="https://doi.org/10.1109/TVCG.2026.3652452" target="_blank">[DOI]</a>
                     </div>
                 </div>
@@ -147,10 +224,11 @@
                     <h3 class="pub-title">RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench</h3>
                     <p class="pub-authors">Jia-Peng Zhang, Kui Huang, Kejin Wang, Dong Han, Geng-Chen Cao, <strong>Dong-Yang Li</strong>, Tuo Chen, Zi-Xuan Zhu, Song-Hai Zhang, Meng-Hao Guo, Shi-Min Hu</p>
                     <p class="pub-venue">arXiv preprint arXiv:2612.09980, 2026</p>
-                    <p class="pub-desc">Builds a calibrated simulated shadow of a real dual-arm workbench via an agentic real-to-sim pipeline and defines 51 RS-Exam bimanual tasks under a wall-clock-aligned protocol, achieving r = 0.98 sim-real correlation across VLA, WAM, and VLM policies.</p>
+                    <p class="pub-desc lang-en">Builds a calibrated simulated shadow of a real dual-arm workbench via an agentic real-to-sim pipeline and defines 51 RS-Exam bimanual tasks under a wall-clock-aligned protocol, achieving r = 0.98 sim-real correlation across VLA, WAM, and VLM policies.</p>
+                    <p class="pub-desc lang-zh">提出 <em>RoboShadow</em>，以真实双臂工作台的校准“影子”仿真环境为核心的具身操作评测基准：通过智能体式 Real-to-Sim 流程逐帧重建真机轨迹，设计涵盖 17 类、51 项任务的 <em>RS-Exam</em> 评测集与挂钟对齐协议，实现 VLA、WAM 与 VLM 策略的真机—仿真高相关（<em>r</em> = 0.98）公平评测。</p>
                     <div class="pub-links">
                         <a href="https://arxiv.org/abs/2612.09980" target="_blank">[arXiv]</a>
-                        <a href="https://cscg.fit/roboshadow/" target="_blank">[Project]</a>
+                        <a href="https://cscg.fit/roboshadow/" target="_blank"><span class="lang-en">[Project]</span><span class="lang-zh">[项目主页]</span></a>
                     </div>
                 </div>
             </div>
@@ -163,10 +241,11 @@
                     <h3 class="pub-title">JittorInfer: An Efficient LLM Inference Framework with Ascend NPUs</h3>
                     <p class="pub-authors">Zi-Kai Xiao, Yi Zhang, Yi-Xuan Deng, Yang Zhang, <strong>Dong-Yang Li</strong>, Yu-Xuan Han, Jia-Peng Zhang, Zi-Xuan Zhu, Ling-Jie Meng, Deng-Ping Fan, Meng-Hao Guo, Shi-Min Hu</p>
                     <p class="pub-venue">Fundamental Research, 2026</p>
-                    <p class="pub-desc">A high-performance C++ LLM inference framework tailored for Huawei Ascend NPUs, supporting dense, MoE, and multimodal models via OpenAI-compatible APIs with significantly higher throughput than vLLM-Ascend.</p>
+                    <p class="pub-desc lang-en">A high-performance C++ LLM inference framework tailored for Huawei Ascend NPUs, supporting dense, MoE, and multimodal models via OpenAI-compatible APIs with significantly higher throughput than vLLM-Ascend.</p>
+                    <p class="pub-desc lang-zh">提出 <em>JittorInfer</em>，面向华为昇腾 NPU 的高性能 C++ 大模型推理框架，通过 OpenAI 兼容接口支持稠密、MoE 与多模态模型，吞吐量显著高于 vLLM-Ascend。</p>
                     <div class="pub-links">
-                        <a href="https://doi.org/10.1016/j.fmre.2026.10.004" target="_blank">[Paper]</a>
-                        <a href="https://github.com/Jittor/JittorInfer" target="_blank">[Code]</a>
+                        <a href="https://doi.org/10.1016/j.fmre.2026.10.004" target="_blank"><span class="lang-en">[Paper]</span><span class="lang-zh">[论文]</span></a>
+                        <a href="https://github.com/Jittor/JittorInfer" target="_blank"><span class="lang-en">[Code]</span><span class="lang-zh">[代码]</span></a>
                     </div>
                 </div>
             </div>
@@ -179,10 +258,11 @@
                     <h3 class="pub-title">JNeRF: An efficient heterogeneous NeRF model zoo based on Jittor</h3>
                     <p class="pub-authors">Guo-Wei Yang, Zheng-Ning Liu, <strong>Dong-Yang Li</strong>, Hao-Yang Peng</p>
                     <p class="pub-venue">Computational Visual Media (CVM), 9(2): 401–404, 2023</p>
-                    <p class="pub-desc">A unified, modular, and high-performance NeRF benchmark and model zoo built on the Jittor deep learning framework, decoupling sampling, encoding, and network components with accelerated Instant-NGP reproduction.</p>
+                    <p class="pub-desc lang-en">A unified, modular, and high-performance NeRF benchmark and model zoo built on the Jittor deep learning framework, decoupling sampling, encoding, and network components with accelerated Instant-NGP reproduction.</p>
+                    <p class="pub-desc lang-zh">提出 <em>JNeRF</em>，基于清华计图（Jittor）框架的统一、高效、框架友好的神经辐射场（NeRF）模型库，将主流 NeRF 方法解耦为采样、编码与网络等模块化组件并复现加速 Instant-NGP 等算法，兼具可扩展性与高性能渲染能力。</p>
                     <div class="pub-links">
-                        <a href="https://doi.org/10.1007/s41095-022-0327-z" target="_blank">[Paper]</a>
-                        <a href="https://github.com/Jittor/JNeRF" target="_blank">[Code]</a>
+                        <a href="https://doi.org/10.1007/s41095-022-0327-z" target="_blank"><span class="lang-en">[Paper]</span><span class="lang-zh">[论文]</span></a>
+                        <a href="https://github.com/Jittor/JNeRF" target="_blank"><span class="lang-en">[Code]</span><span class="lang-zh">[代码]</span></a>
                     </div>
                 </div>
             </div>
@@ -192,29 +272,43 @@
     <!-- Open-Source Projects Section -->
     <section class="section section-alt" id="projects">
         <div class="container">
-            <h2 class="section-title">Open-Source Projects</h2>
+            <h2 class="section-title">
+                <span class="lang-en">Open-Source Projects</span>
+                <span class="lang-zh">开源项目</span>
+            </h2>
             <div class="project-grid">
                 <div class="project-card">
                     <div class="project-card-header">
                         <h3>Pixal3D</h3>
                         <span class="star-tag"><i class="fas fa-star"></i> 2.8k+</span>
                     </div>
-                    <p class="project-role">First Author &amp; Core Maintainer</p>
-                    <p class="project-desc">Full open-source release of weights, single/multi-view inference, 3-stage training code, and data tools (MIT). Ranked #1 open-source on Top3D geometry leaderboard, #1 on Hugging Face Spaces of the Week, and natively integrated into ComfyUI.</p>
+                    <p class="project-role">
+                        <span class="lang-en">First Author &amp; Core Maintainer</span>
+                        <span class="lang-zh">第一作者 &amp; 核心维护者</span>
+                    </p>
+                    <p class="project-desc lang-en">Full open-source release of weights, single/multi-view inference, 3-stage training code, and data tools (MIT). Ranked #1 open-source on Top3D geometry leaderboard, #1 on Hugging Face Spaces of the Week, and natively integrated into ComfyUI.</p>
+                    <p class="project-desc lang-zh">完整开源模型权重、单图与多视图推理代码、三阶段训练代码及数据处理工具（MIT 协议）。在 Top3D 几何保真度榜位列开源第 1，登上 Hugging Face Spaces 周榜第 1，并被 ComfyUI 原生集成进核心与官方文档。</p>
                     <div class="project-links">
-                        <a href="projects/pixal3d/index.html">Project Page</a>
+                        <a href="projects/pixal3d/index.html"><span class="lang-en">Project Page</span><span class="lang-zh">项目主页</span></a>
                         <a href="https://github.com/TencentARC/Pixal3D" target="_blank">GitHub</a>
-                        <a href="https://huggingface.co/spaces/TencentARC/Pixal3D" target="_blank">HF Demo</a>
+                        <a href="https://huggingface.co/spaces/TencentARC/Pixal3D" target="_blank"><span class="lang-en">HF Demo</span><span class="lang-zh">在线演示</span></a>
                     </div>
                 </div>
 
                 <div class="project-card">
                     <div class="project-card-header">
-                        <h3>Jittor &amp; JittorInfer</h3>
+                        <h3>
+                            <span class="lang-en">Jittor &amp; JittorInfer</span>
+                            <span class="lang-zh">清华 Jittor &amp; JittorInfer</span>
+                        </h3>
                         <span class="star-tag"><i class="fas fa-star"></i> 3.2k+</span>
                     </div>
-                    <p class="project-role">Core Member</p>
-                    <p class="project-desc">Core development and performance tuning for Tsinghua's Jittor deep learning framework, Ascend NPU operator development, and the high-performance C++ LLM inference framework JittorInfer.</p>
+                    <p class="project-role">
+                        <span class="lang-en">Core Member</span>
+                        <span class="lang-zh">核心成员</span>
+                    </p>
+                    <p class="project-desc lang-en">Core development and performance tuning for Tsinghua's Jittor deep learning framework, Ascend NPU operator development, and the high-performance C++ LLM inference framework JittorInfer.</p>
+                    <p class="project-desc lang-zh">参与清华计图（Jittor）深度学习框架核心研发与性能调优，负责华为昇腾 NPU 底层算子开发，并参与面向昇腾 NPU 的高性能 C++ 大模型推理框架 JittorInfer 研发。</p>
                     <div class="project-links">
                         <a href="https://github.com/Jittor/jittor" target="_blank">Jittor</a>
                         <a href="https://github.com/Jittor/JittorInfer" target="_blank">JittorInfer</a>
@@ -223,11 +317,18 @@
 
                 <div class="project-card">
                     <div class="project-card-header">
-                        <h3>JNeRF</h3>
+                        <h3>
+                            <span class="lang-en">JNeRF</span>
+                            <span class="lang-zh">JNeRF 模型库</span>
+                        </h3>
                         <span class="star-tag"><i class="fas fa-star"></i> 640+</span>
                     </div>
-                    <p class="project-role">Core Contributor</p>
-                    <p class="project-desc">Unified, efficient NeRF benchmark and modular model zoo based on Jittor, featuring high-speed reproduction and optimization of Instant-NGP and related neural rendering methods.</p>
+                    <p class="project-role">
+                        <span class="lang-en">Core Contributor</span>
+                        <span class="lang-zh">核心贡献者</span>
+                    </p>
+                    <p class="project-desc lang-en">Unified, efficient NeRF benchmark and modular model zoo based on Jittor, featuring high-speed reproduction and optimization of Instant-NGP and related neural rendering methods.</p>
+                    <p class="project-desc lang-zh">参与构建基于 Jittor 的统一、高效神经辐射场开源基准库，完成 Instant-NGP 等主流 NeRF 算法的高效复现、组件化封装与性能优化。</p>
                     <div class="project-links">
                         <a href="https://github.com/Jittor/JNeRF" target="_blank">GitHub</a>
                     </div>
@@ -239,17 +340,27 @@
     <!-- Experience Section -->
     <section class="section" id="experience">
         <div class="container">
-            <h2 class="section-title">Experience</h2>
+            <h2 class="section-title">
+                <span class="lang-en">Experience</span>
+                <span class="lang-zh">实习经历</span>
+            </h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <h3>Tencent ARC Lab</h3>
+                            <h3>
+                                <span class="lang-en">Tencent ARC Lab</span>
+                                <span class="lang-zh">腾讯 ARC Lab</span>
+                            </h3>
                             <span class="timeline-date">2025.06 – 2026.11</span>
                         </div>
-                        <p class="timeline-meta">Research Intern · 3D Generation</p>
-                        <p class="timeline-desc">Led the development of <em>Pixal3D</em> (SIGGRAPH 2026, first author), a pixel-aligned image-to-3D generation paradigm, and drove its full open-source release, Hugging Face demo, and native ComfyUI integration.</p>
+                        <p class="timeline-meta">
+                            <span class="lang-en">Research Intern · 3D Generation</span>
+                            <span class="lang-zh">研究实习生 · 三维生成</span>
+                        </p>
+                        <p class="timeline-desc lang-en">Led the development of <em>Pixal3D</em> (SIGGRAPH 2026, first author), a pixel-aligned image-to-3D generation paradigm, and drove its full open-source release, Hugging Face demo, and native ComfyUI integration.</p>
+                        <p class="timeline-desc lang-zh">主导提出像素对齐图像到三维生成范式 <em>Pixal3D</em>（SIGGRAPH 2026 第一作者），并推动模型权重、训练与推理代码、Hugging Face 在线演示及 ComfyUI 原生工作流开源落地。</p>
                     </div>
                 </div>
             </div>
@@ -259,10 +370,16 @@
     <!-- Honors & Awards Section -->
     <section class="section section-alt" id="awards">
         <div class="container">
-            <h2 class="section-title">Honors &amp; Awards</h2>
+            <h2 class="section-title">
+                <span class="lang-en">Honors &amp; Awards</span>
+                <span class="lang-zh">荣誉奖项</span>
+            </h2>
             <ul class="awards-list">
                 <li>
-                    <span class="award-name">Tsinghua Friends – DCST Kuande Scholarship (Comprehensive Graduate Scholarship), Tsinghua University</span>
+                    <span class="award-name">
+                        <span class="lang-en">Tsinghua Friends – DCST Kuande Scholarship (Comprehensive Graduate Scholarship), Tsinghua University</span>
+                        <span class="lang-zh">清华之友—计算机系宽德奖学金（博士生综合奖学金），清华大学</span>
+                    </span>
                     <span class="award-year">2026</span>
                 </li>
             </ul>
@@ -272,8 +389,28 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Dong-Yang Li. Last updated: December 2026.</p>
+            <p class="lang-en">&copy; 2026 Dong-Yang Li. Last updated: December 2026.</p>
+            <p class="lang-zh">&copy; 2026 李东阳 (Dong-Yang Li) · 更新于 2026 年 12 月</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('lang-toggle');
+            if (!btn) return;
+            function applyLang(lang, persist) {
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+                document.title = lang === 'zh' ? '李东阳 — 清华大学' : 'Dong-Yang Li — Tsinghua University';
+                if (persist) {
+                    try { localStorage.setItem('site-lang', lang); } catch (e) {}
+                }
+            }
+            btn.addEventListener('click', function () {
+                var cur = document.documentElement.getAttribute('data-lang') || 'en';
+                applyLang(cur === 'zh' ? 'en' : 'zh', true);
+            });
+        })();
+    </script>
 </body>
 </html>
